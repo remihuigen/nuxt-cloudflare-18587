@@ -6,8 +6,8 @@ export default defineNuxtConfig({
 
     // Set org and project if source maps are wanted
     sentry: {
-        org: '',
-        project: '',
+        org: 'onderwijsin',
+        project: 'nuxt-cloudflare-18587',
         sourcemaps: {
             // Delete this if source map uploading is desired
             disable: true
@@ -24,5 +24,12 @@ export default defineNuxtConfig({
 
     sourcemap: {
         client: 'hidden'
+    },
+
+    runtimeConfig: {
+        sentry: {
+            environment: process.env.NODE_ENV || 'development',
+            dsn: process.env.SENTRY_DSN!
+        }
     }
 })
