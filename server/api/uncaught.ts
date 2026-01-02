@@ -1,10 +1,8 @@
-import * as Sentry from "@sentry/nuxt";
-
 const aFunctionThatFails = () => {
-    throw new Error("This is a test error");
+    throw new Error("This is an uncaught error for testing Sentry!");
 }
 
-export default defineEventHandler((event) => {
+export default defineEventHandler(() => {
     aFunctionThatFails();
 
     return {

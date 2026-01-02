@@ -1,8 +1,8 @@
 const aFunctionThatFails = () => {
-    throw new Error("This is a test error");
+    throw new Error("This is a captured error sent via util");
 }
 
-export default defineEventHandler((event) => {
+export default defineEventHandler(() => {
     const { captureException } = useSentry()
     try {
         aFunctionThatFails();

@@ -1,10 +1,10 @@
 import * as Sentry from "@sentry/nuxt";
 
 const aFunctionThatFails = () => {
-    throw new Error("This is a test error");
+    throw new Error("This is a captured error");
 }
 
-export default defineEventHandler((event) => {
+export default defineEventHandler(() => {
     try {
         aFunctionThatFails();
     } catch (err) {
